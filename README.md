@@ -1,2 +1,3 @@
-# OOP-Assignment3
-Repository for GU-OOP-Assignment-3-Collaboration
+# DIT044 Assignment 2
+
+Se Canvas for instructions
