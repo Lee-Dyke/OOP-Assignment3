@@ -2,10 +2,11 @@ import java.awt.*;
 
 public abstract class Car implements Movable {
     private int nrDoors; // Number of doors on the car
-    private double enginePower; // Engine power of the car
     private Color color; // Color of the car
     private String modelName; // The car model name
     private double currentSpeed; // The current speed of the car
+    public final Engine carEngine;
+    public abstract double speedFactor();
 
     //position and direction
     private double x = 0.0; // position
@@ -14,21 +15,22 @@ public abstract class Car implements Movable {
 
     public Car(int nrDoors, Color color,double enginePower,  String modelName) {
         this.nrDoors = nrDoors;
-        this.enginePower = enginePower;
         this.color = color;
-        this.modelName = modelName;
+        this.carEngine = new Engine(enginePower);
     }
 
     public int getNrDoors() {
         return nrDoors;}
+
     public double getEnginePower() {
 
-        return enginePower;
+        return carEngine.getEnginePower();
     }
     public double getCurrentSpeed()
     {
-        return currentSpeed;
+        return carEngine.getCurrentSpeed();
     }
+
     public Color getColor() {
 
         return color;
@@ -37,18 +39,15 @@ public abstract class Car implements Movable {
     // Added get methods to retrieve position data for move test unit.
 
     public double getX() {return x;}
+
     public double getY() {return y;}
+
     public int getDirection() {return direction;}
 
     public void setColor(Color clr) {
         color = clr;
     }
-    public void startEngine() {
-        currentSpeed = 0.1;
-    }
-    public void stopEngine() {
-        currentSpeed = 0;
-    }
+
     // TODO Fix in task 4
     public void gas(double amount) {
         if (amount>1) {
@@ -56,7 +55,7 @@ public abstract class Car implements Movable {
         }else if (amount<0){
             amount = 0;
         }
-        incrementSpeed(amount);
+        currentSpeed = carEngine.incrementSpeed(amount, speedFactor());
     }
     // TODO Fix in task 4
     public void brake(double amount) {
@@ -65,32 +64,8 @@ public abstract class Car implements Movable {
         } else if (amount<0){
             amount = 0;
         }
-        decrementSpeed(amount);
+        currentSpeed = carEngine.decrementSpeed(amount, speedFactor());
     }
-
-    public abstract double speedFactor();
-
-    public void incrementSpeed(double amount) {
-        currentSpeed = getCurrentSpeed() + speedFactor() * amount;
-
-        //conditional added to satisfy currentSpeed not exceeding enginePower.
-
-        if (currentSpeed > this.getEnginePower()) {
-            currentSpeed = this.getEnginePower();
-        }
-    }
-
-    public void decrementSpeed(double amount) {
-        currentSpeed = getCurrentSpeed() - speedFactor() * amount;
-
-        //conditional added to satisfy currentSpeed not becoming negative.
-
-        if (currentSpeed < 0){
-            currentSpeed = 0;
-        }
-    }
-
-    //implementing Movable methods (task 2)
 
     @Override
     public void move(){
