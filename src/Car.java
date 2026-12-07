@@ -16,6 +16,7 @@ public abstract class Car implements Movable {
     public Car(int nrDoors, Color color,double enginePower,  String modelName) {
         this.nrDoors = nrDoors;
         this.color = color;
+        this.modelName = modelName;
         this.carEngine = new Engine(enginePower);
     }
 

@@ -1,7 +1,5 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
+
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -22,7 +20,7 @@ public class CarController {
     }
 
     void brake(int amount) {
-        ;
+
         double brake = ((double) amount) / 100;
         for (Car car : TimerListener.cars) {
             car.brake(brake);
