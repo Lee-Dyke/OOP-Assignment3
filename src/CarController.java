@@ -1,7 +1,5 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
+
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -10,86 +8,40 @@ import java.util.ArrayList;
  */
 
 public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
 
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
-
-    public void startTimer() {
-        this.timer.start();
-    }
-
-
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-
-            for (int i=0; i<cars.size(); i++) {
-                cars.get(i).move();
-                int x = (int) Math.round(cars.get(i).getX());
-                int y = (int) Math.round(cars.get(i).getY());
-                frame.drawPanel.moveit(i, x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-                if (x>700 && cars.get(i).getDirection() == 1){
-                    cars.get(i).turnLeft();
-                    cars.get(i).turnLeft();
-                } else if (y>500 && cars.get(i).getDirection() == 0){
-                    cars.get(i).turnLeft();
-                    cars.get(i).turnLeft();
-                } else if (y < 0 && cars.get(i).getDirection() == 2){
-                    cars.get(i).turnLeft();
-                    cars.get(i).turnLeft();
-                }else if (x < 0 && cars.get(i).getDirection() == 3){
-                    cars.get(i).turnLeft();
-                    cars.get(i).turnLeft();
-                }
-            }
-
-        }
-    }
 
     void gas(int amount) {
         // TODO adapt to your needs
         double gas = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             car.gas(gas);
         }
 
     }
 
     void brake(int amount) {
-        ;
+
         double brake = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             car.brake(brake);
         }
 
     }
 
     void turnLeft() {
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             car.turnLeft();
         }
     }
 
     void turnRight() {
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             car.turnRight();
         }
     }
 
     public void turboOn() {
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             if (car instanceof Saab95) {
                 ((Saab95) car).setTurboOn();
             }
@@ -97,7 +49,7 @@ public class CarController {
     }
 
     public void turboOff() {
-        for (Car car : cars) {
+        for (Car car : TimerListener.cars) {
             if (car instanceof Saab95) {
                 ((Saab95) car).setTurboOff();
             }
@@ -105,13 +57,13 @@ public class CarController {
         }
     }
     public void start(){
-        for (Car car : cars) {
-            car.startEngine();
+        for (Car car : TimerListener.cars) {
+            car.carEngine.startEngine();
         }
     }
     public void stop(){
-        for (Car car : cars) {
-            car.stopEngine();
+        for (Car car : TimerListener.cars) {
+            car.carEngine.stopEngine();
         }
     }
 
