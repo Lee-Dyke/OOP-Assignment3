@@ -1,4 +1,5 @@
 import java.awt.*;
+import java.util.ArrayList;
 
 public abstract class Car implements Movable {
     private int nrDoors; // Number of doors on the car
@@ -7,6 +8,7 @@ public abstract class Car implements Movable {
     private double currentSpeed; // The current speed of the car
     public final Engine carEngine;
     public abstract double speedFactor();
+    // public ArrayList<CarObserver> observers;
 
     //position and direction
     private double x = 0.0; // position
@@ -70,6 +72,7 @@ public abstract class Car implements Movable {
 
     @Override
     public void move(){
+
         if(direction == 0){ // north
             y += getCurrentSpeed();
         } else if(direction == 1) { //east
@@ -80,7 +83,10 @@ public abstract class Car implements Movable {
             x -= getCurrentSpeed();
 
         }
-    }
+    //    for (CarObserver observer : observers) {
+    //        observer.onPositionChange();
+        }
+
 
     @Override
     public void turnLeft(){
@@ -91,5 +97,9 @@ public abstract class Car implements Movable {
         direction = (direction + 1) %4 ;
     }
 
+    //public void addAsObserver(CarObserver observer) {
+    //    observers.add(observer);
+    }
 
-}
+
+
