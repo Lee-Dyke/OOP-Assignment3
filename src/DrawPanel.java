@@ -53,4 +53,9 @@ public class DrawPanel extends JPanel {
         }
 
     }
+
+    /*@Override
+    public void onPositionChange(){
+        IO.println("Calling the observer");
+    }*/
 }
