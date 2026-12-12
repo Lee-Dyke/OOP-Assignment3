@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 // This panel represents the animated part of the view with the car images.
 
-public class DrawPanel extends JPanel {
+public class DrawPanel extends JPanel implements CarObserver {
     // Just a single image, TODO: Generalize
 
     ArrayList<BufferedImage> carsPics = new ArrayList<BufferedImage>();
@@ -48,14 +48,18 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (int i=0; i < carsPics.size(); i++) {
-            g.drawImage(carsPics.get(i), points.get(i).x, points.get(i).y, this);
+        for (Car car : TimerListener.cars) {
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+            BufferedImage img = (car instanceof Volvo240) ? carsPics.get(0) : carsPics.get(1);
+            g.drawImage(img, x, y, this);
         }
 
     }
 
-    /*@Override
+    @Override
     public void onPositionChange(){
         IO.println("Calling the observer");
-    }*/
+        repaint();
+    }
 }
