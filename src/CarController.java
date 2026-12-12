@@ -66,6 +66,18 @@ public class CarController {
             car.carEngine.stopEngine();
         }
     }
+    public void addCar(){
+        final int MAX_NUMBER_OF_CARS = 6;
+        if (TimerListener.cars.size() < MAX_NUMBER_OF_CARS){
+            TimerListener.cars.add(CarFactory.createRandom());
+        }
 
+
+    }
+    public void removeCar() {
+        if (!TimerListener.cars.isEmpty()) {
+            TimerListener.cars.removeFirst();
+        }
+    }
 }
 
