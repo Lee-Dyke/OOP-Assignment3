@@ -12,7 +12,13 @@ public class TimerListener {
     private Timer timer = new Timer(delay, new CarTimerListener());
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
+    private ArrayList<CarObserver> observers = new ArrayList<>();
+    public void addObserver(CarObserver observer){observers.add(observer);};
+    private void notifyObservers(){
+        for (CarObserver observer : observers){
+            observer.onPositionChange();
+        }
+    }
     // TODO A list of cars, modify if needed
     public static ArrayList<Car> cars = new ArrayList<>();
 
@@ -31,11 +37,7 @@ public class TimerListener {
                 cars.get(i).move();
                 int x = (int) Math.round(cars.get(i).getX());
                 int y = (int) Math.round(cars.get(i).getY());
-                frame.drawPanel.moveit(i, x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-                if (x>700 && cars.get(i).getDirection() == 1){
+                 if (x>700 && cars.get(i).getDirection() == 1){
                     cars.get(i).turnLeft();
                     cars.get(i).turnLeft();
                 } else if (y>500 && cars.get(i).getDirection() == 0){
@@ -49,7 +51,10 @@ public class TimerListener {
                     cars.get(i).turnLeft();
                 }
             }
-
+            notifyObservers();
         }
     }
+
 }
+
+
