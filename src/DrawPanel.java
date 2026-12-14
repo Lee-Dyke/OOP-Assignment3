@@ -5,13 +5,15 @@ import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 // This panel represents the animated part of the view with the car images.
 
 public class DrawPanel extends JPanel implements CarObserver {
     // Just a single image, TODO: Generalize
-
-    ArrayList<BufferedImage> carsPics = new ArrayList<BufferedImage>();
+    //Key -> Value, model name to picture (like dictionary in python)
+    Map<String,BufferedImage> carsPics = new HashMap<>();
     // To keep track of a single car's position
 
     ArrayList<Point> points = new ArrayList<Point>();
@@ -34,8 +36,9 @@ public class DrawPanel extends JPanel implements CarObserver {
             // You can remove the "pics" part if running outside of IntelliJ and
             // everything is in the same folder.
             // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            carsPics.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg")));
-            carsPics.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg")));
+            carsPics.put("Volvo240" ,ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg")));
+            carsPics.put("Saab95", ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg")));
+            carsPics.put("Ferrari12", ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Ferrari12.jpg")));
 
         } catch (IOException ex)
         {
@@ -51,7 +54,7 @@ public class DrawPanel extends JPanel implements CarObserver {
         for (Car car : TimerListener.cars) {
             int x = (int) Math.round(car.getX());
             int y = (int) Math.round(car.getY());
-            BufferedImage img = (car instanceof Volvo240) ? carsPics.get(0) : carsPics.get(1);
+            BufferedImage img = carsPics.get(car.getModelName());
             g.drawImage(img, x, y, this);
         }
 
@@ -59,7 +62,7 @@ public class DrawPanel extends JPanel implements CarObserver {
 
     @Override
     public void onPositionChange(){
-        IO.println("Calling the observer");
+        //IO.println("Calling the observer");
         repaint();
     }
 }

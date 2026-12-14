@@ -32,9 +32,13 @@ public class CarView extends JFrame {
     JButton gasButton = new JButton("Gas");
     JButton brakeButton = new JButton("Brake");
     JButton leftButton = new JButton("← Turn left ←");
-    JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
+    JButton rightButton = new JButton("→ Turn \nright →");
+    JButton turboOnButton = new JButton("Saab \nTurbo on");
+    JButton turboOffButton = new JButton("Saab \nTurbo off");
+    JButton addCarButton = new JButton("Add \nCar");
+    JButton removeCarButton = new JButton("Remove \nCar");
+
+
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
@@ -77,6 +81,8 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -117,6 +123,12 @@ public class CarView extends JFrame {
         });
         stopButton.addActionListener(e -> {
             carC.stop();
+        });
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
 
         // Make the panel layout more compact

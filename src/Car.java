@@ -47,6 +47,10 @@ public abstract class Car implements Movable {
 
     public int getDirection() {return direction;}
 
+    public String getModelName() {
+        return modelName;
+    }
+
     public void setColor(Color clr) {
         color = clr;
     }
